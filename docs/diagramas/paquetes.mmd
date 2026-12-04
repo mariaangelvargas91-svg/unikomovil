@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph com.sena.unikomovil
+    direction TB
+    MA[MainActivity]
+    subgraph ui [ui - presentación]
+      UA[UnikoApp]
+      LS[LoginScreen]
+      CS[ClientesScreen]
+      PS[PedidosScreen]
+      EA[EstadoApp]
+    end
+    subgraph data [data - acceso a datos]
+      R[Repositorio]
+      AC[ApiClient]
+      M[Modelos]
+    end
+    subgraph util [util - reglas]
+      V[Validaciones]
+      F[Formato]
+    end
+    subgraph theme [ui.theme]
+      T[Theme / Color / Type]
+    end
+  end
+  MA --> UA
+  MA --> T
+  ui --> data
+  ui --> util
+  data --> util

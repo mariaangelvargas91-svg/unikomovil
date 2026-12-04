@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph Movil [Aplicación Android - Uniko Móvil]
+    P[Capa de presentación<br/>Jetpack Compose]
+    E[Capa de estado<br/>EstadoApp]
+    D[Capa de datos<br/>Repositorio + ApiClient]
+    P --> E --> D
+  end
+  subgraph Render [Render - API REST Node/Express]
+    A[/api/auth, /api/clientes, /api/pedidos/]
+  end
+  subgraph Atlas [MongoDB Atlas]
+    DB[(uniko_proyecto)]
+  end
+  D -- "HTTPS + JSON" --> A --> DB

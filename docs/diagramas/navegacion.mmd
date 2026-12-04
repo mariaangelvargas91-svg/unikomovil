@@ -1,0 +1,11 @@
+flowchart TD
+  L[Pantalla Login<br/>usuario y contraseña] -->|Iniciar sesión correcto| C[Clientes<br/>lista y búsqueda]
+  L -->|Registrarse| L
+  C -->|Nuevo / Editar| CF[Formulario de cliente]
+  CF -->|Guardar o Cancelar| C
+  C -->|Pestaña Pedidos| P[Pedidos<br/>lista y estados]
+  P -->|Pestaña Clientes| C
+  P -->|Nuevo / Editar| PF[Formulario de pedido]
+  PF -->|Guardar o Cancelar| P
+  C -->|Cerrar sesión| L
+  P -->|Cerrar sesión| L

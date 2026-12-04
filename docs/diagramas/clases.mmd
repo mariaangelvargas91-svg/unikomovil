@@ -1,0 +1,68 @@
+classDiagram
+  class MainActivity
+  class UnikoApp {
+    +UnikoApp()
+  }
+  class EstadoApp {
+    usuario
+    clientes
+    pedidos
+    cargando
+    mensaje
+    +iniciarSesion()
+    +registrarUsuario()
+    +cerrarSesion()
+    +guardarCliente()
+    +eliminarCliente()
+    +guardarPedido()
+    +cambiarEstado()
+    +eliminarPedido()
+  }
+  class Repositorio {
+    +iniciarSesion()
+    +registrarUsuario()
+    +listarClientes()
+    +guardarCliente()
+    +eliminarCliente()
+    +listarPedidos()
+    +guardarPedido()
+    +eliminarPedido()
+  }
+  class ApiClient {
+    +BASE_URL
+    +pedir(ruta, metodo, cuerpo)
+  }
+  class ApiException {
+    +estado
+  }
+  class Validaciones {
+    +validarCredenciales()
+    +validarCliente()
+    +validarPedido()
+    +esFecha()
+  }
+  class Cliente {
+    id
+    nombre
+    apellido
+    telefono
+    correo
+    medidas
+  }
+  class Pedido {
+    id
+    idCliente
+    descripcion
+    fechaEntrega
+    estado
+    precio
+  }
+  MainActivity --> UnikoApp
+  UnikoApp --> EstadoApp
+  EstadoApp --> Repositorio
+  EstadoApp --> Validaciones
+  Repositorio --> ApiClient
+  ApiClient ..> ApiException
+  Repositorio ..> Cliente
+  Repositorio ..> Pedido
+  Pedido "*" --> "1" Cliente
